@@ -1,0 +1,11 @@
+# Mêmes versions que dans le worker Airflow qui entraîne le modèle
+mlflow==3.18.0
+scikit-learn==1.9.1
+pandas==3.1.0
+numpy==2.5.4
+skops==0.16.0
+# Dépendances enregistrées avec le modèle
+psutil==7.2.2
+rich==15.0.0
+# Interface
+streamlit==1.68.0
