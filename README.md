@@ -1,8 +1,16 @@
 # Groupe 1 – Heart Failure Clinical Records
 
-***Membres et roles : ** Tristan RETALI (Données + Bonus 2 (Streamlit)), Sirine KHLIFI (Modèle et Mlflow et Qualite et rendu ), Abdoul DIAW (Modèle et Mlflow et Qualite et rendu ), Carlos RODRIGUES DIAS (Orchestration + Bonus 3 (paramètre model)), HAJJI Chaimae (Orchestration + Bonus 3 (paramètre model))  ****
-**Lien de la vidéo :** ...
+**Membres et rôles :**
+- Tristan RETALI : Données, Bonus 2 (Streamlit)
+- Sirine KHLIFI : Modèle et MLflow, Qualité et rendu
+- Abdoul DIAW : Modèle et MLflow, Qualité et rendu
+- Chaimae HAJJI : Orchestration, Bonus 3 (paramètre model)
+- Carlos RODRIGUES DIAS : Orchestration, Bonus 3 (paramètre model)
+
+**Lien de la vidéo :** à compléter
+
 **Lien du code (GitHub) :** https://github.com/tristanretali/hearth-failure-mlops
+
 **Lien de l'interface MLflow (DagsHub) :** https://dagshub.com/tristanretali/heart-failure-mlops.mlflow
 
 ## Données
