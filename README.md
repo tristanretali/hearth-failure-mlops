@@ -1,6 +1,6 @@
 # Groupe X – Heart Failure Clinical Records
 
-**Membres : ** Tristan RETALI, Sirine KHLIFI, Abdoul DIAW, Carlos RODRIGUES DIAS, HAJJI Chaimae  ***
+***Membres et roles : ** Tristan RETALI (Données + Bonus 2 (Streamlit)), Sirine KHLIFI (Modèle et Mlflow et Qualite et rendu ), Abdoul DIAW (Modèle et Mlflow et Qualite et rendu ), Carlos RODRIGUES DIAS (Orchestration + Bonus 3 (paramètre model)), HAJJI Chaimae (Orchestration + Bonus 3 (paramètre model))  ****
 **Lien de la vidéo :** ...
 **Lien du code (GitHub) :** https://github.com/tristanretali/hearth-failure-mlops
 **Lien de l'interface MLflow (DagsHub) :** https://dagshub.com/tristanretali/heart-failure-mlops.mlflow
@@ -31,14 +31,8 @@ Autres runs : logreg-none (recall 0,655) et logreg-balanced (recall 0,655).
 ## Bonus réalisés
 - **Bonus 3, choix du modèle au lancement :** le formulaire Déclencher propose des listes déroulantes (`model` : logreg/rf, `class_weight` : none/balanced) et d'autres réglages (`test_size`, `n_estimators`, `max_depth`), sans modifier le code. Lancement avec `rf-none` : recall 0,517 contre 0,655 pour le champion, qui reste donc en service (capture 09).
 
-## Difficultés rencontrées et solutions
-- **Port 8080 déjà utilisé :** l'Airflow du TP 3 tournait encore. Nous l'avons arrêté avant de relancer le projet.
-- **Premier lancement du DAG en échec :** `raw_file` pointait encore vers le fichier du TP 3 (crédit bancaire). Nous avons adapté le DAG (renommé `heart_failure_pipeline`, bon fichier par défaut, `check_drift` retiré).
-- **Nouveau DAG invisible dans Airflow :** Airflow ne cherche de nouveaux fichiers que toutes les 5 minutes (`refresh_interval = 300`). Nous avons redémarré `airflow-dag-processor`.
-- **Lignes `ERROR` dans les logs de `register_if_better` :** ce sont des messages d'information de MLflow écrits sur la sortie d'erreur, pas de vraies erreurs (la tâche est en Succès).
 
-
-## Bonus 2 : application Streamlit
+- **Bonus 2 : application Streamlit :**
 
 L'application charge `heart-failure-model@champion` depuis le Model Registry, affiche sa version et ses métriques, puis compare ses prédictions à la réalité sur des patients du jeu de test.
 
@@ -55,3 +49,9 @@ app/
 ├── requirements.txt   # versions identiques à l'entraînement
 └── Dockerfile         # image séparée de celle d'Airflow
 ```
+
+## Difficultés rencontrées et solutions
+- **Port 8080 déjà utilisé :** l'Airflow du TP 3 tournait encore. Nous l'avons arrêté avant de relancer le projet.
+- **Premier lancement du DAG en échec :** `raw_file` pointait encore vers le fichier du TP 3 (crédit bancaire). Nous avons adapté le DAG (renommé `heart_failure_pipeline`, bon fichier par défaut, `check_drift` retiré).
+- **Nouveau DAG invisible dans Airflow :** Airflow ne cherche de nouveaux fichiers que toutes les 5 minutes (`refresh_interval = 300`). Nous avons redémarré `airflow-dag-processor`.
+- **Lignes `ERROR` dans les logs de `register_if_better` :** ce sont des messages d'information de MLflow écrits sur la sortie d'erreur, pas de vraies erreurs (la tâche est en Succès).
