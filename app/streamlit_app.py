@@ -1,6 +1,6 @@
 import streamlit as st
 
-from config import ALIAS, DATA_PATH, DEFAULT_TEST_SIZE, MODEL_NAME
+from config import DATA_PATH, DEFAULT_TEST_SIZE
 from patients import load_test_set, predict_patients
 from registry import get_champion, load_model
 
@@ -19,18 +19,37 @@ def show_champion(champion):
     precision.metric("Precision", f"{champion.metrics['precision']:.3f}")
     auc.metric("AUC", f"{champion.metrics['auc']:.3f}")
 
-    params = champion.params
+    show_settings(champion)
+
+
+def describe_settings(params):
+    """Traduit les paramètres du run en étiquettes lisibles : (texte, icône)."""
+    is_forest = params.get("model") == "rf"
+    balanced = params.get("class_weight") == "balanced"
+    test_size = float(params.get("test_size", DEFAULT_TEST_SIZE))
     settings = [
-        f"algorithme : {params.get('model')}",
-        f"class_weight : {params.get('class_weight')}",
-        f"test_size : {params.get('test_size')}",
+        ("Forêt aléatoire" if is_forest else "Régression logistique",
+         ":material/park:" if is_forest else ":material/show_chart:"),
+        ("Classes équilibrées" if balanced else "Classes non pondérées",
+         ":material/balance:"),
+        (f"Test : {test_size:.0%} des patients", ":material/science:"),
     ]
-    if params.get("model") == "rf":
+    if is_forest:
+        depth = params.get("max_depth")
         settings += [
-            f"n_estimators : {params.get('n_estimators')}",
-            f"max_depth : {params.get('max_depth')}",
+            (f"{params.get('n_estimators')} arbres", ":material/forest:"),
+            (f"Profondeur max : {'illimitée' if depth in (None, 'None') else depth}",
+             ":material/height:"),
         ]
-    st.caption(f"Run « {champion.run_name} » — " + " · ".join(settings))
+    return settings
+
+
+def show_settings(champion):
+    with st.container(border=True):
+        st.markdown(f"**Run d'entraînement** `{champion.run_name}`")
+        with st.container(horizontal=True):
+            for label, icon in describe_settings(champion.params):
+                st.badge(label, icon=icon, color="blue")
 
 
 def show_predictions(model, test_size):
@@ -44,16 +63,11 @@ def show_predictions(model, test_size):
 
     st.write(f"**{int(results['Correct'].sum())} bonnes prédictions sur {count}**")
     st.dataframe(results, hide_index=True)
-    st.caption(
-        f"{len(X_test)} patients dans le jeu de test de `{DATA_PATH}`, "
-        "découpé comme à l'entraînement du champion."
-    )
 
 
 def main():
     st.set_page_config(page_title="Heart Failure - Champion", layout="wide")
     st.title("Heart Failure : prédiction avec le modèle champion")
-    st.caption(f"Modèle `{MODEL_NAME}@{ALIAS}` chargé depuis le Model Registry MLflow.")
 
     try:
         champion = get_champion()
