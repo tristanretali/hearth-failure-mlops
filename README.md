@@ -1,4 +1,4 @@
-# Groupe X – Heart Failure Clinical Records
+# Groupe 1 – Heart Failure Clinical Records
 
 ***Membres et roles : ** Tristan RETALI (Données + Bonus 2 (Streamlit)), Sirine KHLIFI (Modèle et Mlflow et Qualite et rendu ), Abdoul DIAW (Modèle et Mlflow et Qualite et rendu ), Carlos RODRIGUES DIAS (Orchestration + Bonus 3 (paramètre model)), HAJJI Chaimae (Orchestration + Bonus 3 (paramètre model))  ****
 **Lien de la vidéo :** ...
