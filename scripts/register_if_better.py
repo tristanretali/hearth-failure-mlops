@@ -15,9 +15,9 @@ from mlflow.exceptions import MlflowException
 from sklearn.metrics import recall_score
 from sklearn.model_selection import train_test_split
 
-TARGET = "default"
-EXPERIMENT = "credit-default"
-MODEL_NAME = "credit-default-model"
+TARGET = "DEATH_EVENT"
+EXPERIMENT = "heart-failure"
+MODEL_NAME = "heart-failure-model"
 METRIC = "recall"
 
 load_dotenv()
@@ -68,7 +68,7 @@ def register_if_better(data_path, ref_path, test_size=0.3):
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/credit_clean.csv")
+    parser.add_argument("--data", default="data/heart_clean.csv")
     parser.add_argument("--ref", default="data/reference.csv")
     return parser.parse_args()
 

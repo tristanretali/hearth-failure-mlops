@@ -12,8 +12,8 @@ import mlflow
 import pandas as pd
 from dotenv import load_dotenv
 
-TARGET = "default"
-EXPERIMENT = "credit-monitoring"      # expérience MLflow dédiée au monitoring
+TARGET = "DEATH_EVENT"
+EXPERIMENT = "heart-failure-monitoring"      # expérience MLflow dédiée au monitoring
 
 load_dotenv()
 
@@ -44,7 +44,7 @@ def check_drift(new_path, ref_path, threshold):
         mlflow.log_params({"new_data": new_path, "reference": ref_path, "threshold": threshold})
         mlflow.log_metric("drift_score", drift_score)
         mlflow.log_metrics({f"drift_{col}": float(v) for col, v in ecarts.items()})
-        mlflow.log_metric("default_rate", float(new[TARGET].mean()))
+        mlflow.log_metric("death_rate", float(new[TARGET].mean()))
         mlflow.set_tag("variable_max", ecarts.index[0])
         mlflow.set_tag("decision", "réentraîner" if drift_detected else "rien à faire")
 
@@ -57,7 +57,7 @@ def check_drift(new_path, ref_path, threshold):
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--new", default="data/credit_clean.csv", help="Données préparées du nouveau lot")
+    parser.add_argument("--new", default="data/heart_clean.csv", help="Données préparées du nouveau lot")
     parser.add_argument("--ref", default="data/reference.csv", help="Données du dernier entraînement")
     parser.add_argument("--threshold", type=float, default=0.2, help="Seuil de dérive")
     return parser.parse_args()

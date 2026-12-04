@@ -50,7 +50,7 @@ x-airflow-common:
   # Comment the image line, place your Dockerfile in the directory where you placed the docker-compose.yaml
   # and uncomment the "build" line below, Then run `docker-compose build` to build the images.
   # TP3 : image Airflow étendue (Dockerfile) avec MLflow et scikit-learn installés
-  image: tp3-airflow-mlflow:3.4.0
+  image: heart-failure-airflow-mlflow:3.4.0
   build: .
   env_file:
     - ${ENV_FILE_PATH:-.env}
